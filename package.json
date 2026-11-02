@@ -22,8 +22,7 @@
     "astro": "astro",
     "format": "pnpm exec biome format --write src",
     "lint": "pnpm exec biome lint src",
-    "lint:fix": "pnpm exec biome lint --fix src",
-    "check": "pnpm exec biome check --write src"
+    "lint:fix": "pnpm exec biome lint --fix src"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.5",
@@ -38,6 +37,6 @@
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.14"
+    "@biomejs/biome": "2.6.4"
   }
 }

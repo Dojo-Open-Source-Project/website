@@ -1,0 +1,117 @@
+---
+title: Samourai Dojo v1.30.0
+date: 2026-12-07
+excerpt: This release of Samourai Dojo contains quite a lot of changes, especially targeting security and performance. Not only have major dependencies like Tor, Bitcoin Core, Node.js and others been updated but also there have been changes to architecture which should help enhance performance and future ease of development.
+tags:
+  - Samourai Dojo
+---
+
+import { LinkCard } from '@astrojs/starlight/components';
+
+This release of Samourai Dojo contains quite a lot of changes, especially targeting security and performance. Not only have major dependencies like Tor, Bitcoin Core, Node.js and others been updated but also there have been changes to architecture which should help enhance performance and future ease of development.
+
+None of these changes should be breaking - if any issues are encountered, please report them on the Github issue tracker or directly on our e-mail.
+
+## Major changes
+
+### Dojo maintenance tool UI refresh
+
+The maintenance tool has been rebuilt with React and a new modernized theme. Existing monitoring, pairing, API key management, address and transaction tools, and block rescan workflows work as before.
+
+Big thanks to **btcwrestle** for his initiative.
+
+### Backend and database modernization
+
+The backend has been migrated to TypeScript, REST API handlers now use Hono, package management uses pnpm, and tests have moved from Mocha to Vitest. API compatibility tests cover authentication, account responses, transaction submission, scheduling, and block rescans.
+The Docker backend now runs on Node.js v26.
+Application coordination has been simplified: imports and Auth47 challenges are managed within the Accounts process, and the fee estimator runs in an internal worker thread. PM2 continues to supervise the services.
+
+Database access now uses the MariaDB connector. Large reads use streaming, bulk inserts are split into bounded batches while preserving atomicity, and transaction history and output lookups have been optimized with updated queries and indexes.
+
+### Rust Bitcoin integration
+
+Bitcoin transaction and block parsing, address derivation, extended public key handling, and message signature verification now use `@dojo-tools/rust-bitcoin-wasm` in place of `bitcoinjs-lib` and related libraries. The integration uses Rust Bitcoin compiled to WebAssembly, with regression tests covering Dojo's Bitcoin operations and compatibility behavior.
+
+### Bitcoin Core v32.1
+
+This version updates Bitcoin Core to v32.1. The maximum number of simultaneous RPC HTTP connections can be configured with `BITCOIND_RPC_MAX_CONNECTIONS` in `docker-bitcoind.conf`, with a default of 64 shared by Dojo and connected services.
+
+After upgrading, users of the bundled Bitcoin Core can optionally run `./dojo.sh upgrade-txindex` to reclaim disk space by rebuilding the transaction index in the smaller Bitcoin Core v32 format. Existing indexes remain compatible, so this step is not required.
+The command stops Dojo and removes only the transaction index before restarting the services. Blocks, chainstate, and Dojo's database are preserved, and no blockchain download is required. Rebuilding can take several hours, and historical transaction lookups can fail until it finishes.
+
+See the [upgrade documentation](https://github.com/Dojo-Open-Source-Project/samourai-dojo/blob/develop/doc/DOCKER_setup.md#rebuild-the-transaction-index-in-the-core-32-format) for details.
+
+### Mempool database
+
+Mempool now uses its own database and user within Dojo's existing MariaDB service instead of a separate database container. The database and user are provisioned automatically, including on existing Dojo installations.
+Existing data in the former Mempool database volume is not transferred automatically to the shared service.
+
+### Transaction fee rate precision
+
+The transaction API now returns `feerate` and `vfeerate` with one decimal place instead of rounding to whole numbers, improving the representation of low fee rates.
+
+## Node integrations
+
+In the age of high LLM usage, we expect authors of Dojo package integrations for third party software (Umbrel, Start9, etc.) to instructs their agents to properly inspect the changes and avoid any breaking issues.
+
+But in the case you run into any issues, don't hesitate to reach out for help since this release contains a lot of changes, especially when it comes to build process.
+
+## Changelog
+- Increase derivation gap limits [76fbebc5](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/76fbebc5)
+- Replace bitcoinjs-lib and related libraries with rust-bitcoin-wasm [4d2936de](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/4d2936de)
+- Fix transaction index upgrade version detection and data directory handling [96dbc7f](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/96dbc7f)
+- Add libzmq5 runtime dependency for Fulcrum [7f0fc04](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/7f0fc04)
+- Bump Docker backend Node.js to v26 [885f1d8](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/885f1d8)
+- Disable Bitcoin Core's connection to the Tor control port [ea1f37b](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/ea1f37b)
+- Updated Nginx to v1.31.9 [bf53f0c](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/bf53f0c)
+- Updated Tor to v0.4.9.17 [5fc8105](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/5fc8105)
+- Enforce WebSocket authentication deadlines and connection limits [d06ddce](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/d06ddce)
+- Harden PandoTx polling and transaction processing [9bb4e96](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/9bb4e96)
+- Updated dependencies [44a5e1c](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/44a5e1c), [b63210b](b63210b), [b2ee6a4](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/b2ee6a4)
+- Use QuickLRU for Auth47 nonce storage [c3832e6](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/c3832e6)
+- Removed PowerPC support [be75d64](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/be75d64)
+- Upgrade Bitcoin Core to v32.1 and add optional transaction index rebuild [ebd333a](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/ebd333a)
+- Return transaction fee rates with one decimal place [3cfb9a6](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/3cfb9a6)
+- Harden latest block RPC refresh and recovery [c542fff](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/c542fff)
+- Handle malformed mempool raw transaction notifications [185dfe1](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/185dfe1)
+- Move Mempool database to Dojo's existing MariaDB service [473b752](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/473b752)
+- Optimize database queries and indexes [b3da37b](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/b3da37b)
+- Change JWT issuer to Samourai Dojo [6c5ec08](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/6c5ec08)
+- Migrate REST API handlers to Hono [99266b4](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/99266b4)
+- Centralize admin API token refresh handling [e862dbb](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/e862dbb)
+- Improve scheduled transaction monitoring layout [ce129fa](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/ce129fa)
+- Strengthen database typing and batch insert handling [2745a20](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/2745a20)
+- Stream database reads and batch inserts [f9b8fd8](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/f9b8fd8)
+- Migrate database wrapper from mysql2 to MariaDB [c25da2b](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/c25da2b)
+- Migrate tests from Mocha to Vitest [fb0f103](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/fb0f103)
+- Remove application IPC where one process owns the data [4b19f0d](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/4b19f0d)
+- Bump Fulcrum to v2.1.4 [9d19cd1](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/9d19cd1)
+- Bump Mempool Space to v3.3.2 [288fbfc](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/288fbfc)
+- Migrate backend to TypeScript, package management to pnpm, and rebuild admin app with React [f4c2f27](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/f4c2f27)
+- Fix setup documentation commands and rsync options [e571681](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/e571681)
+- Show disabled API key states in admin panel [cad9092](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/cad9092)
+- Restyle admin panel with dark theme and state indicators [6393d48](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/6393d48)
+- Validate Auth47 challenge resources [a7ab6e9](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/a7ab6e9)
+- Biome fixes [8e38dc5](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/8e38dc5)
+- Migrate WebSocket library to ws and allow zeromq build scripts [73dcb8b](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/73dcb8b)
+- Fix Esplora transaction double-counting on paginated address scans [cb0b2bf](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/cb0b2bf)
+- Update Snowflake to v2.15.3 [051d9eb](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/051d9eb)
+- Fix LegacyKeyValueFormat Dockerfile warnings [436d00a](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/436d00a)
+- Updated PayNym link [320180c](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/320180c)
+- Add zmqpubsequence support [4834ec7](https://github.com/Dojo-Open-Source-Project/samourai-dojo/commit/4834ec7)
+
+### Credits
+- DojoCoder
+- Undead_KYC3
+- btcwrestle
+- ottosch
+- lamanetwork
+
+## Update guide
+<LinkCard title="Update guide" href="/usage/updating-dojo/" />
+
+## Downloads
+- [Source code (zip)](https://github.com/Dojo-Open-Source-Project/samourai-dojo/archive/refs/tags/v1.30.0.zip)
+- [Souce code (tar.gz)](https://github.com/Dojo-Open-Source-Project/samourai-dojo/archive/refs/tags/v1.30.0.tar.gz)
+- [Fingerprints](https://github.com/Dojo-Open-Source-Project/samourai-dojo/releases/download/v1.30.0/samourai-dojo-1.30.0-fingerprints.txt)
+- [Signature](https://github.com/Dojo-Open-Source-Project/samourai-dojo/releases/download/v1.30.0/samourai-dojo-1.30.0-fingerprints.txt.sig)

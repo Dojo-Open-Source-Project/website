@@ -1,1 +1,1 @@
-export const DOJO_VERSION = "1.29.3";
+export const DOJO_VERSION = "1.30.0";

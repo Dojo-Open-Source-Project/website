@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import boat from "../../assets/homepage/dojo-bay-boat.png";
 import dojoBay from "../../assets/homepage/dojobay-org.png";
 ---
 <section class="wrap" aria-labelledby="alternative-access">
@@ -17,7 +18,14 @@ import dojoBay from "../../assets/homepage/dojobay-org.png";
 		</a>
 	</div>
 	<div class="bay">
-		<Image src={dojoBay} alt="" width={216} densities={[1, 2]} />
+		<Image
+			src={boat}
+			alt=""
+			widths={[480, 720, 960, 1280]}
+			sizes="(max-width: 760px) 90vw, 44vw"
+			quality={85}
+		/>
+		<Image class="crest" src={dojoBay} alt="" width={176} densities={[1, 2]} />
 	</div>
 </section>
 <style>
@@ -26,7 +34,7 @@ import dojoBay from "../../assets/homepage/dojobay-org.png";
 		grid-template-columns: 1fr 1fr;
 		align-items: center;
 		gap: 5%;
-		padding-block: clamp(3.5rem, 6vw, 6.5rem);
+		padding-block: clamp(3rem, 4vw, 4.5rem);
 	}
 
 	p {
@@ -38,33 +46,31 @@ import dojoBay from "../../assets/homepage/dojobay-org.png";
 
 	.bay {
 		position: relative;
-		display: grid;
-		place-items: center;
+		mix-blend-mode: multiply;
 	}
 
-	.bay::before {
-		content: "";
+	/* Keep the mark centered on the sail as the illustration scales. */
+	.crest {
 		position: absolute;
-		inset: -1rem 0;
-		background: url("../../assets/homepage/waves.svg") center / 4rem 2rem;
-		mask-image: radial-gradient(ellipse, black 30%, transparent 72%);
-		opacity: 0.32;
+		top: 38%;
+		left: 47%;
+		width: 28%;
+		transform: translate(-50%, -50%) skewX(-6deg);
+		/* Turn the dark backing white so it disappears into the sail. */
+		filter: invert(1) hue-rotate(180deg) brightness(0.68) contrast(4) saturate(0.8);
+		mask-image: url("../../assets/homepage/ink.svg");
 	}
 
-	img {
-		position: relative;
-		width: clamp(9rem, 15vw, 13.5rem);
-		border-radius: 50%;
-	}
-
-	@media (max-width: 48rem) {
+	@media (max-width: 760px) {
 		section {
 			grid-template-columns: 1fr;
+			justify-items: center;
 			gap: 2.5rem;
 		}
 
 		.bay {
 			grid-row: 1;
+			width: min(100%, 28rem);
 		}
 	}
 </style>

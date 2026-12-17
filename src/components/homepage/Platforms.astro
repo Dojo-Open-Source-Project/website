@@ -33,14 +33,11 @@ const platforms = [
 			{platforms.map(({ name, logo, description, href }) => (
 				<li>
 					<a href={href} target="_blank" rel="noreferrer">
-						<Image src={logo} alt="" height={96} class:list={{ nodl: logo === nodl }} />
-						<p>{description}</p>
-						<span>
-							Visit {name}
-							<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none">
-								<path d="M3 13 13 3M3 3h10v10" />
-							</svg>
-						</span>
+						<Image src={logo} alt={name} height={72} class:list={{ nodl: logo === nodl }} />
+						<span>{description}</span>
+						<svg aria-hidden="true" width="21" height="21" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none">
+							<path d="M3 13 13 3M3 3h10v10" />
+						</svg>
 					</a>
 				</li>
 			))}
@@ -48,58 +45,63 @@ const platforms = [
 	</div>
 </section>
 <style>
+	section {
+		position: relative;
+		isolation: isolate;
+	}
+
+	section::before {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		background: url("../../assets/homepage/waves.svg") left bottom / 5rem 2.5rem;
+		mask-image: radial-gradient(ellipse 52% 85% at left bottom, black, transparent);
+		filter: invert(1);
+		mix-blend-mode: screen;
+		opacity: 0.26;
+	}
+
 	.wrap {
-		padding-block: clamp(3.5rem, 5vw, 6rem);
-		text-align: center;
+		display: grid;
+		grid-template-columns: 2fr 3fr;
+		gap: 5%;
+		align-items: center;
+		padding-block: clamp(2.5rem, 4vw, 4.5rem);
 	}
 
 	h2 {
-		font-size: clamp(2.4rem, 3.8vw, 4rem);
-		text-wrap: balance;
-	}
-
-	ul {
-		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		margin-top: clamp(2.5rem, 4vw, 4rem);
+		text-wrap: pretty;
+		mask-image: url("../../assets/homepage/ink.svg");
 	}
 
 	li + li {
-		border-left: 1px solid #ffffff30;
+		border-top: 1px solid #ffffff30;
 	}
 
 	a {
-		display: flex;
-		flex-direction: column;
+		display: grid;
+		grid-template-columns: 30% 1fr auto;
 		align-items: center;
-		height: 100%;
-		padding-inline: 1.5rem;
+		gap: clamp(1.25rem, 2.5vw, 2.75rem);
+		padding-block: 1.25rem;
 	}
 
 	img {
-		width: min(100%, 14rem);
-		height: 6rem;
+		justify-self: center;
+		width: 100%;
+		height: 4.5rem;
 		object-fit: contain;
 	}
 
 	.nodl {
-		width: min(90%, 10rem);
-	}
-
-	p {
-		color: #cccac3;
-		max-width: 31ch;
-		line-height: 1.6;
-		margin-block: 1.25rem;
-		text-wrap: balance;
+		width: 70%;
 	}
 
 	span {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		margin-top: auto;
-		font-weight: 600;
+		text-wrap: balance;
+		line-height: 1.6;
+		color: #d4d1cb;
 	}
 
 	svg {
@@ -107,28 +109,53 @@ const platforms = [
 	}
 
 	a:hover span {
+		color: var(--paper);
 		text-decoration: underline;
 		text-underline-offset: 0.25em;
 	}
 
-	@media (max-width: 45rem) {
-		ul {
+	@media (max-width: 56rem) {
+		.wrap {
 			grid-template-columns: 1fr;
-			gap: 2rem;
+			gap: 1.5rem;
+			padding-bottom: 1.5rem;
 		}
 
-		li + li {
-			border-left: none;
-			border-top: 1px solid #ffffff30;
-			padding-top: 2rem;
+		section::before {
+			mask-image: radial-gradient(ellipse 95% 35% at right top, black, transparent);
+		}
+	}
+
+	@media (max-width: 36rem) {
+		h2 {
+			font-size: min(10vw, 2.6rem);
+		}
+
+		a {
+			grid-template-columns: 1fr auto;
+			gap: 0.75rem;
+			padding-block: 1.5rem;
 		}
 
 		img {
-			height: 5rem;
+			justify-self: start;
+			object-position: left center;
+			width: 10rem;
+			height: 3.5rem;
 		}
 
-		p {
-			margin-block: 0.8rem;
+		.nodl {
+			width: 7rem;
+		}
+
+		span {
+			text-wrap: pretty;
+			grid-row: 2;
+		}
+
+		svg {
+			grid-column: 2;
+			grid-row: 1;
 		}
 	}
 </style>

@@ -1,88 +1,109 @@
 ---
-import "../../styles/global.css";
-import Card from "./Card.astro";
+const projects = [
+	{
+		name: "BIP47",
+		repo: "bip47",
+		description:
+			"Share a payment code and receive each payment at a fresh address.",
+	},
+	{
+		name: "Auth47",
+		repo: "auth47",
+		description: "Sign in with your BIP47 identity.",
+	},
+	{
+		name: "Boltzmann",
+		repo: "boltzmann",
+		description:
+			"Analyze the possible links between transaction inputs and outputs.",
+	},
+	{
+		name: "The $1 Fee Estimator",
+		repo: "one-dollar-fee-estimator",
+		description:
+			"Estimate Bitcoin transaction fees using Samourai’s fee model.",
+	},
+];
 ---
-<!-- Secondary Projects -->
-<section class="border-t border-white/5">
-  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-    <div class="flex items-end justify-between gap-6">
-      <div>
-        <h3 class="text-xl font-semibold text-white sm:text-2xl">Supporting libraries and protocols</h3>
-        <p class="mt-2 text-sm text-zinc-400">Explore open‑source libraries used across the Dojo ecosystem.</p>
-      </div>
-      <div class="hidden sm:block">
-        <a href="https://github.com/orgs/Dojo-Open-Source-Project/repositories?type=all" target="_blank" rel="noreferrer" class="text-sm font-semibold text-[#ff9a8f] hover:text-[#ffb1a6]">All repositories →</a>
-      </div>
-    </div>
-
-    <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      <!-- BIP47 -->
-      <Card hoverable>
-        <div class="flex items-center justify-between">
-          <h4 class="text-base font-semibold text-zinc-100">BIP47</h4>
-        </div>
-        <p class="mt-2 line-clamp-3 text-sm text-zinc-400">Reusable payment codes for private address exchange.
-        </p>
-        <div class="mt-4 flex items-center gap-3">
-          <a
-            href="https://github.com/Dojo-Open-Source-Project/bip47"
-            target="_blank"
-            rel="noreferrer"
-            class="text-sm font-semibold text-[#ff9a8f] hover:text-[#ffb1a6]"
-          >GitHub →</a>
-        </div>
-      </Card>
-
-      <!-- Auth47 -->
-      <Card hoverable>
-        <div class="flex items-center justify-between">
-          <h4 class="text-base font-semibold text-zinc-100">Auth47</h4>
-        </div>
-        <p class="mt-2 line-clamp-3 text-sm text-zinc-400">Authentication scheme leveraging BIP47 identities.
-        </p>
-        <div class="mt-4 flex items-center gap-3">
-          <a
-            href="https://github.com/Dojo-Open-Source-Project/auth47"
-            target="_blank"
-            rel="noreferrer"
-            class="text-sm font-semibold text-[#ff9a8f] hover:text-[#ffb1a6]"
-          >GitHub →</a>
-        </div>
-      </Card>
-
-      <!-- Boltzmann -->
-      <Card hoverable>
-        <div class="flex items-center justify-between">
-          <h4 class="text-base font-semibold text-zinc-100">Boltzmann</h4>
-        </div>
-        <p class="mt-2 line-clamp-3 text-sm text-zinc-400">Privacy analysis tooling for transaction entropy.
-        </p>
-        <div class="mt-4 flex items-center gap-3">
-          <a
-            href="https://github.com/Dojo-Open-Source-Project/boltzmann"
-            target="_blank"
-            rel="noreferrer"
-            class="text-sm font-semibold text-[#ff9a8f] hover:text-[#ffb1a6]"
-          >GitHub →</a>
-        </div>
-      </Card>
-
-      <!-- One Dollar Fee Estimator -->
-      <Card hoverable>
-        <div class="flex items-center justify-between">
-          <h4 class="text-base font-semibold text-zinc-100">The $1 Fee Estimator</h4>
-        </div>
-        <p class="mt-2 line-clamp-3 text-sm text-zinc-400">Heuristic fee estimator aligned with Samourai’s UX.
-        </p>
-        <div class="mt-4 flex items-center gap-3">
-          <a
-            href="https://github.com/Dojo-Open-Source-Project/one-dollar-fee-estimator"
-            target="_blank"
-            rel="noreferrer"
-            class="text-sm font-semibold text-[#ff9a8f] hover:text-[#ffb1a6]"
-          >GitHub →</a>
-        </div>
-      </Card>
-    </div>
-  </div>
+<section class="wrap" aria-labelledby="projects">
+	<div>
+		<h2 id="projects">Tools &amp; protocols</h2>
+		<a class="text-link" href="https://github.com/orgs/Dojo-Open-Source-Project/repositories?type=all" target="_blank" rel="noreferrer">All repositories on GitHub</a>
+	</div>
+	<ul>
+		{projects.map(({name, repo, description}) => (
+			<li>
+				<a href={`https://github.com/Dojo-Open-Source-Project/${repo}`} target="_blank" rel="noreferrer">
+					<strong>{name}</strong>
+					<span>{description}</span>
+					<svg aria-hidden="true" width="21" height="21" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none">
+						<path d="M3 13 13 3M3 3h10v10" />
+					</svg>
+				</a>
+			</li>
+		))}
+	</ul>
 </section>
+<style>
+	section {
+		display: grid;
+		grid-template-columns: 2fr 3fr;
+		gap: 5%;
+		padding-block: clamp(3.5rem, 6vw, 6.5rem);
+		border-top: 1px solid var(--line);
+	}
+
+	h2 {
+		margin-bottom: 1.5rem;
+	}
+
+	li + li {
+		border-top: 1px solid var(--line);
+	}
+
+	li a {
+		display: grid;
+		grid-template-columns: 30% 1fr auto;
+		gap: 1em;
+		align-items: center;
+		padding-block: 1.5rem;
+	}
+
+	li:first-child a {
+		padding-top: 0;
+	}
+
+	strong {
+		font-size: 1.3rem;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: 1.2;
+	}
+
+	span {
+		color: var(--muted);
+	}
+
+	li a:hover {
+		color: var(--red);
+	}
+
+	@media (max-width: 64rem) {
+		section {
+			grid-template-columns: 1fr;
+			gap: 2.5rem;
+		}
+	}
+
+	@media (max-width: 38rem) {
+		li a {
+			grid-template-columns: 1fr auto;
+			gap: 0.5rem 1.5rem;
+		}
+
+		svg {
+			grid-column: 2;
+			grid-row: 1 / 3;
+		}
+	}
+</style>

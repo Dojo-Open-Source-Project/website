@@ -1,68 +1,140 @@
----
-import "../../styles/global.css";
-import { Image } from "astro:assets";
-import bitcoinCoreLogo from "../../assets/homepage/bitcoin-core.png";
-import btcRpcExplorerLogo from "../../assets/homepage/btc-rpc-explorer.svg";
-import electrumLogo from "../../assets/homepage/electrum.svg";
-import torLogo from "../../assets/homepage/tor.png";
-import Button from "./Button.astro";
-import Card from "./Card.astro";
----
-<!-- Value Proposition -->
-<section class="border-t border-white/5 bg-[#0e0e10]">
-  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-3xl text-center">
-      <h2 class="text-2xl font-bold text-white sm:text-3xl">Run Dojo. Keep your financial metadata off the surveillance web.</h2>
-      <p class="mt-4 text-zinc-300">
-        Designed for Samourai Wallet, Dojo is the open‑source, self‑hosted backend that puts privacy and sovereignty first—bundling Bitcoin Core, Electrum Server, BTC‑RPC Explorer, and Tor.
-      </p>
-    </div>
-    <dl class="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-      <Card>
-        <div class="h-28 flex items-center justify-center">
-          <Image src={bitcoinCoreLogo} alt="Bitcoin Core" height={80} />
-        </div>
-        <h3 class="mt-4 text-base font-semibold text-white">Bitcoin Core</h3>
-        <p class="mt-2 text-sm sm:text-[15px] text-zinc-400">
-          Run your own full node and verify every block and transaction yourself—no third‑party trust.
-          Dojo ships with a tuned Core configuration for reliable, long‑running operation.
-        </p>
-      </Card>
-      <Card>
-        <div class="h-28 flex items-center justify-center">
-          <Image src={electrumLogo} alt="Electrum Server" height={80} />
-        </div>
-        <h3 class="mt-4 text-base font-semibold text-white">Electrum Server</h3>
-        <p class="mt-2 text-sm sm:text-[15px] text-zinc-400">
-          Local address indexing for fast wallet sync and history.
-          All wallet lookups hit your server only—keeping XPUBs and addresses off remote services.
-        </p>
-      </Card>
-      <Card>
-        <div class="h-28 flex items-center justify-center">
-          <Image src={btcRpcExplorerLogo} alt="BTC‑RPC Explorer" height={80} />
-        </div>
-        <h3 class="mt-4 text-base font-semibold text-white">BTC‑RPC Explorer</h3>
-        <p class="mt-2 text-sm sm:text-[15px] text-zinc-400">
-          A lightweight block explorer served from your node.
-          Browse blocks, transactions, and the mempool without leaking metadata to public sites.
-        </p>
-      </Card>
-      <Card>
-        <div class="h-28 flex items-center justify-center">
-          <Image src={torLogo} alt="Tor" height={80} />
-        </div>
-        <h3 class="mt-4 text-base font-semibold text-white">Tor Networking</h3>
-        <p class="mt-2 text-sm sm:text-[15px] text-zinc-400">
-          All services are reachable as Tor onion services by default.
-          Keep your IP hidden and access Dojo privately from anywhere.
-        </p>
-      </Card>
-    </dl>
-    <div class="mt-10 flex justify-center">
-      <Button as="a" href="/install/requirements" type="primary">
-        Start the install
-      </Button>
-    </div>
-  </div>
+<section class="ink" aria-labelledby="features">
+	<h2 id="features" class="sr-only">Inside Samourai Dojo</h2>
+	<div class="wrap">
+		<a href="/advanced/bitcoind-setups/">
+			<svg viewBox="0 0 48 48" aria-hidden="true">
+				<path d="m24 3 19 10.5v21L24 45 5 34.5v-21ZM5 13.5 24 24l19-10.5M24 24v21" />
+				<path class="accent" d="m24 10 7 4-7 4-7-4Z" />
+				<path d="m10 24 9 5m-9 0 9 5" />
+			</svg>
+			<h3>Bitcoin Core</h3>
+			<p>Your full node checks every block and transaction against Bitcoin’s rules.</p>
+		</a>
+		<a href="/advanced/indexer-setups/">
+			<svg viewBox="0 0 48 48" aria-hidden="true">
+				<ellipse cx="24" cy="24" rx="9" ry="22" transform="rotate(45 24 24)" />
+				<ellipse cx="24" cy="24" rx="9" ry="22" transform="rotate(-45 24 24)" />
+				<circle class="accent" cx="24" cy="24" r="4" />
+			</svg>
+			<h3>Electrum Server</h3>
+			<p>Add a local index so your wallet can look up addresses and sync its history at home.</p>
+		</a>
+		<a href="/usage/personal-block-explorer/">
+			<svg viewBox="0 0 48 48" aria-hidden="true">
+				<circle cx="20" cy="20" r="16" />
+				<path d="m31 31 12 12M11 25v-6m6 6V13m6 12V16" />
+				<path class="accent" d="M28 25v-5h1v5Z" />
+			</svg>
+			<h3>BTC-RPC Explorer</h3>
+			<p>Search your own copy of the blockchain without sending queries to a public explorer.</p>
+		</a>
+		<a href="/advanced/tor-network-testnet/">
+			<svg viewBox="0 0 48 48" aria-hidden="true">
+				<path d="M24 6v38a17 17 0 0 1-17-17c0-11 13-13 17-21Zm0 0c4 8 17 10 17 21a17 17 0 0 1-17 17" />
+				<path d="M24 14c-6 6-11 7-11 14a11 11 0 0 0 11 10m0-16c-6 4-6 10 0 11" />
+				<path class="accent" d="m27 6 6-3-4 5Z" />
+			</svg>
+			<h3>Tor Networking</h3>
+			<p>Connect to your Dojo over Tor using its own onion address, even when you’re away.</p>
+		</a>
+	</div>
 </section>
+
+<style>
+	.wrap {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		padding-block: clamp(2.5rem, 4vw, 4.5rem);
+	}
+
+	a {
+		display: block;
+		padding-inline: clamp(1.5rem, 2.8vw, 3rem);
+		border-left: 1px solid #ffffff30;
+	}
+
+	a:first-child {
+		padding-left: 0;
+		border: none;
+	}
+
+	a:last-child {
+		padding-right: 0;
+	}
+
+	svg {
+		width: 2.75rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2;
+		stroke-linejoin: round;
+		stroke-linecap: round;
+	}
+
+	.accent {
+		stroke: #f45537;
+		fill: #f45537;
+	}
+
+	h3 {
+		margin-block: 1.1rem 0.6rem;
+		font-family: var(--font-plex);
+		text-transform: none;
+		font-weight: 600;
+		letter-spacing: -0.025em;
+		font-size: clamp(1.2rem, 1.55vw, 1.45rem);
+	}
+
+	a:hover h3 {
+		text-decoration: underline;
+		text-decoration-color: #f45537;
+		text-underline-offset: 0.22em;
+	}
+
+	p {
+		color: #cccac3;
+		line-height: 1.6;
+		max-width: 32ch;
+	}
+
+	@media (max-width: 64rem) {
+		.wrap {
+			grid-template-columns: 1fr 1fr;
+			gap: 2.25rem 3rem;
+		}
+
+		a {
+			padding: 0;
+			border: none;
+		}
+
+		p {
+			max-width: none;
+		}
+	}
+
+	@media (max-width: 38rem) {
+		.wrap {
+			grid-template-columns: 1fr;
+			row-gap: 1.75rem;
+		}
+
+		a {
+			display: grid;
+			grid-template-columns: 3.5rem 1fr;
+		}
+
+		svg {
+			grid-row: span 2;
+			width: 2.25rem;
+		}
+
+		h3 {
+			margin-top: 0;
+		}
+
+		p {
+			font-size: 0.95rem;
+		}
+	}
+</style>

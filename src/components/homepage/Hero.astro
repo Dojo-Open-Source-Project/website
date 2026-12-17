@@ -1,51 +1,199 @@
 ---
-import DojoLogo from "../../assets/dojo.svg";
-import Button from "./Button.astro";
-import "../../styles/global.css";
+import { Image } from "astro:assets";
+import Seal from "../../assets/homepage/dojo-seal.svg";
+import torii from "../../assets/homepage/torii.png";
+import { DOJO_VERSION } from "../../const";
+
+const releaseUrl = `/releases/samourai-dojo-v${DOJO_VERSION.replaceAll(".", "")}/`;
 ---
-<!-- Hero: Refined, conservative layout with subtle depth -->
-<section class="relative isolate overflow-x-clip">
-  <!-- Single soft radial background -->
-  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
-    <div class="absolute left-1/2 top-[-15%] h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-[#ed3b26]/10 blur-[100px]"></div>
-  </div>
-
-  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-28">
-    <div class="grid items-start gap-12 grid-cols-1">
-        <div class="text-center">
-            <DojoLogo class="mx-auto h-16 w-16 md:h-32 md:w-32 lg:h-48 lg:w-48" />
-            <h1 class="mt-8 text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-                Self‑hosted Bitcoin backend
-                <span class="block pb-1 bg-linear-to-r from-[#ffb1a6] via-[#ff9a8f] to-[#ed3b26] bg-clip-text text-transparent">engineered for privacy</span>
-            </h1>
-        </div>
-
-      <!-- Left: headline, CTAs, quick-start block -->
-      <div class="text-center">
-          <p class="mt-6 text-base leading-7 text-zinc-300 sm:text-lg">
-              Dojo powers Samourai Wallet &amp; Ashigaru with a private, sovereign, and reliable full‑node backend.
-              <br />Run it at home or on your server, and take advantage of advanced tools like BIP47, Auth47, and Boltzmann.
-          </p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          <Button
-            as="a"
-            href="/install/requirements"
-            type="primary"
-          >
-            Install Dojo
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="-mr-0.5">
-              <path d="M5 12h14m0 0-6-6m6 6-6 6" stroke="#0b0b0c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </Button>
-          <Button
-            as="a"
-            href="/releases"
-          >
-            Latest releases
-          </Button>
-        </div>
-
-      </div>
-    </div>
-  </div>
+<section aria-labelledby="name">
+	<div class="wrap">
+		<h1 id="name">Samourai <span>Dojo<Seal aria-hidden="true" /></span></h1>
+		<p>
+			A self-hosted Bitcoin backend for Samourai Wallet and Ashigaru.
+			Verify transactions and check your balance on your own node.
+		</p>
+		<div class="actions">
+			<a href="/install/requirements/" class="action">
+				Install Dojo
+				<svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+					<path d="M3 12h18m-8-8 8 8-8 8" />
+				</svg>
+			</a>
+			<a class="release" href={releaseUrl}>
+				<svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+					<path d="M3 3h10l9 9-10 10-9-9Z" />
+					<circle cx="8" cy="8" r="1.25" />
+				</svg>
+				Release v{DOJO_VERSION}
+			</a>
+		</div>
+	</div>
+	<Image
+		src={torii}
+		alt=""
+		class="landscape"
+		widths={[640, 960, 1280, 1536]}
+		sizes="(max-width: 760px) 118vw, 71vw"
+		quality={85}
+		priority
+	/>
 </section>
+
+<style>
+	section {
+		position: relative;
+		isolation: isolate;
+		background: var(--grain), var(--paper);
+		display: grid;
+		align-items: center;
+		/* Keep the sun and the shoreline in frame on wide displays. */
+		min-height: min(48vw, max(52rem, 42vw), 67rem);
+	}
+
+	.wrap {
+		padding-block: clamp(3rem, 5vw, 6rem);
+	}
+
+	.landscape {
+		position: absolute;
+		z-index: -1;
+		inset: 0 0 0 auto;
+		width: 71%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 64% center;
+		mix-blend-mode: multiply;
+		filter: saturate(0.82) contrast(1.13) brightness(1.13);
+		mask-image: linear-gradient(to right, transparent, black 31%);
+	}
+
+	h1 {
+		font-size: min(10.5vw, 10.25rem);
+		line-height: 1;
+		margin-left: -0.024em;
+		letter-spacing: -0.022em;
+		mask-image: url("../../assets/homepage/ink.svg");
+	}
+
+	h1 span {
+		display: flex;
+		align-items: center;
+		gap: 0.13em;
+	}
+
+	h1 svg {
+		width: 0.34em;
+		height: auto;
+		transform: rotate(4deg);
+	}
+
+	p {
+		font-size: clamp(1.08rem, 1.45vw, 1.4rem);
+		max-width: min(36vw, 33rem);
+		margin-block: 1.45em 1.75em;
+		line-height: 1.55;
+		text-wrap: pretty;
+	}
+
+	.actions,
+	.release {
+		display: flex;
+		align-items: center;
+	}
+
+	.actions {
+		gap: clamp(1.25rem, 2.4vw, 2.5rem);
+	}
+
+	.release {
+		font-size: 1rem;
+		gap: 0.55rem;
+		font-weight: 600;
+		min-height: 3rem;
+	}
+
+	.release:hover {
+		color: var(--red);
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+	}
+
+	@media (max-width: 64rem) {
+		.wrap {
+			padding-block: 4vw;
+		}
+
+		p {
+			max-width: 40vw;
+			font-size: 1rem;
+			margin-block: 1.2em;
+		}
+
+		.landscape {
+			width: 68%;
+			object-position: 63% center;
+			mask-image: linear-gradient(to right, transparent 6%, black 32%);
+		}
+	}
+
+	@media (max-width: 760px) {
+		section {
+			display: block;
+			overflow: hidden;
+		}
+
+		.wrap {
+			padding-block: 2.5rem 1rem;
+		}
+
+		h1 {
+			font-size: clamp(4.5rem, 23vw, 8rem);
+		}
+
+		p {
+			font-size: 1.05rem;
+			max-width: 30rem;
+		}
+
+		.landscape {
+			position: relative;
+			display: block;
+			width: 118%;
+			max-width: none;
+			margin-left: -18%;
+			height: auto;
+			mask-image: linear-gradient(transparent, black 12%);
+		}
+	}
+
+	@media (max-width: 56rem) {
+		.actions {
+			gap: 1.15rem;
+			flex-wrap: wrap;
+		}
+
+		.action {
+			padding: 0.85rem 1.15rem;
+			min-height: 3rem;
+			font-size: 1rem;
+			gap: 0.75rem;
+		}
+
+		.release {
+			font-size: 0.92rem;
+			gap: 0.35rem;
+		}
+	}
+
+	@media (max-width: 23rem) {
+		.action {
+			padding-inline: 0.75rem;
+			gap: 0.4rem;
+		}
+
+		.actions {
+			gap: 0.75rem;
+		}
+	}
+</style>

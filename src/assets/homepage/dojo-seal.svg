@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 86">
+  <title>道場</title>
+  <g stroke="#c8311d" fill="none" stroke-linecap="square" stroke-width="3">
+    <path d="M3 3 43 2 44 83 2 84Z" stroke-linejoin="round" stroke-width="3.8"/>
+    <path d="m8 10 5 5M7 22h5v10l-5 5m5-5c5 7 11 5 26 5"/>
+    <path d="m21 8 2 4m9-4-3 5m-12 0 20-.5M26 14l-2 4m-5 14V18l16-.5V32zm1-10h14m-14 5h14"/>
+    <path d="M7 55h9m-4-9v22m-5 4 9-5m5-20h14v10H21zm1 5h12m-16 9 20-.5"/>
+    <path d="M24 61q-2 5-6 8m5-3 14-.5-1 12h-3m-6-10q-2 5-8 9m13-9q-1 5-6 10"/>
+  </g>
+</svg>

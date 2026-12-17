@@ -1,17 +1,106 @@
 @import "tailwindcss";
 
 @theme inline {
-	--font-sans: var(--font-cabin);
-	--font-heading: var(--font-roboto-condensed);
+	--font-sans: var(--font-plex);
+	--font-heading: var(--font-anton);
 }
 
-@layer base {
-	h1,
-	h2,
-	h3,
-	h4,
-	h5,
-	h6 {
-		font-family: var(--font-heading);
+:root {
+	--paper: #f6f3eb;
+	--ink: #1c1c19;
+	--muted: #514f48;
+	--red: #c8311d;
+	--line: #211d183b;
+	--grain: url("../assets/homepage/grain.svg");
+	background: var(--ink);
+}
+
+body {
+	max-width: 160rem;
+	margin-inline: auto;
+	background: var(--grain), var(--paper);
+	color: var(--ink);
+	font-family: var(--font-plex);
+	-webkit-font-smoothing: antialiased;
+}
+
+::selection {
+	color: white;
+	background-color: var(--red);
+}
+
+:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 4px;
+}
+
+.wrap {
+	width: min(86%, 81rem);
+	margin-inline: auto;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--font-anton);
+	font-weight: 400;
+	text-transform: uppercase;
+	line-height: 1.06;
+}
+
+h2 {
+	font-size: clamp(2.6rem, 4.5vw, 4.5rem);
+}
+
+.action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem;
+	padding: 0.9rem 1.6rem;
+	min-height: 3.35rem;
+	font-weight: 600;
+	font-size: 1.075rem;
+	line-height: 1.25;
+	border-radius: 3px;
+	background: var(--grain), var(--red);
+	color: white;
+}
+
+.action:hover {
+	background-color: var(--ink);
+}
+
+.action:focus-visible {
+	outline-color: var(--ink);
+}
+
+.text-link {
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+	text-decoration-thickness: 1px;
+}
+
+.text-link:hover {
+	color: var(--red);
+}
+
+.ink {
+	background: var(--grain), var(--ink);
+	color: var(--paper);
+}
+
+@media (max-width: 64rem) {
+	.wrap {
+		width: 90%;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	a {
+		transition:
+			color 160ms ease,
+			background-color 160ms ease;
 	}
 }

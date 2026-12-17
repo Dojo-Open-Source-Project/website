@@ -16,16 +16,18 @@ export default defineConfig({
 	fonts: [
 		{
 			provider: fontProviders.fontsource(),
-			name: "Cabin",
-			cssVariable: "--font-cabin",
-			weights: [400, 500, 600, 700, 800],
+			name: "IBM Plex Sans",
+			cssVariable: "--font-plex",
+			weights: [400, 600, 700],
+			styles: ["normal"],
+			subsets: ["latin"],
 		},
 		{
 			provider: fontProviders.fontsource(),
-			name: "Roboto Condensed",
-			cssVariable: "--font-roboto-condensed",
-			weights: [400, 500, 600, 700, 800],
-			styles: ["normal"],
+			name: "Anton",
+			cssVariable: "--font-anton",
+			weights: [400],
+			subsets: ["latin"],
 		},
 	],
 

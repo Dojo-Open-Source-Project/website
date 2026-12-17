@@ -1,86 +1,184 @@
 ---
-import DojoLogo from "../../assets/dojo.svg";
-import Button from "./Button.astro";
-import "../../styles/global.css";
+import Brand from "./Brand.astro";
 
-export interface Props {
+interface Props {
 	title: string;
 }
-
-const { title } = Astro.props;
 ---
-<!-- Site Header -->
-<header class="sticky top-0 z-50 border-b border-white/5 bg-[#0b0b0c]/80 backdrop-blur supports-[backdrop-filter]:bg-[#0b0b0c]/60">
-  <!-- Support Banner -->
-  <div id="support-banner" class="bg-[#db3434] text-white hidden">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="flex items-start sm:items-center justify-between gap-3 py-2 text-sm">
-        <p class="leading-snug">
-          Support Bill and Keonne in their fight against unjust prosecution in the case against Samourai Wallet.
-          <a class="underline font-medium hover:opacity-90" href="https://billandkeonne.org/" target="_blank" rel="noreferrer">Learn more</a>
-          <span class="px-1">·</span>
-          <a class="underline hover:opacity-90" href="https://www.change.org/p/stand-up-for-freedom-pardon-the-innocent-coders-jailed-for-building-privacy-tools" target="_blank" rel="noreferrer">Sign the petition</a>
-          <span class="px-1">·</span>
-          <a class="underline hover:opacity-90" href="https://www.givesendgo.com/billandkeonne" target="_blank" rel="noreferrer">Donate to families</a>
-        </p>
-        <button data-dismiss aria-label="Dismiss support banner" class="shrink-0 inline-flex items-center justify-center rounded p-1 hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 cursor-pointer">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5" aria-hidden="true">
-            <path fill-rule="evenodd" d="M10 8.586 4.293 2.879A1 1 0 1 0 2.88 4.293L8.586 10l-5.707 5.707a1 1 0 1 0 1.414 1.414L10 11.414l5.707 5.707a1 1 0 0 0 1.414-1.414L11.414 10l5.707-5.707A1 1 0 0 0 15.707 2.88L10 8.586Z" clip-rule="evenodd" />
-          </svg>
-        </button>
-      </div>
-    </div>
-  </div>
-  <script>
-    (function() {
-      try {
-        const key = 'support-banner-dismissed';
-        const banner = document.getElementById('support-banner');
+<aside class="ink" id="support-banner" aria-label="Support Bill and Keonne">
+	<div class="support">
+		<a href="https://billandkeonne.org/" target="_blank" rel="noreferrer">
+			<svg width="16" height="16" viewBox="0 0 24 24" fill="#f4533b" aria-hidden="true">
+				<path d="M12 21 3.2 12.3C-3 5.5 6-1.6 12 5.2 18-1.6 27 5.5 20.8 12.3Z" />
+			</svg>
+			Support Bill &amp; Keonne
+		</a>
+		<a href="https://www.change.org/p/stand-up-for-freedom-pardon-the-innocent-coders-jailed-for-building-privacy-tools" target="_blank" rel="noreferrer">Sign the petition</a>
+		<a href="https://www.givesendgo.com/billandkeonne" target="_blank" rel="noreferrer">Donate to families</a>
+		<button hidden aria-label="Dismiss support banner" type="button">
+			<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+				<path d="M4 4l12 12M4 16 16 4" />
+			</svg>
+		</button>
+	</div>
+</aside>
+<script is:inline>
+	{
+		const banner = document.getElementById("support-banner");
+		const dismiss = banner.querySelector("button");
+		const key = "support-banner-dismissed";
+		try {
+			banner.hidden = sessionStorage.getItem(key) === "1";
+		} catch { /* Storage may be disabled. */ }
+		dismiss.hidden = false;
+		dismiss.addEventListener("click", () => {
+			banner.hidden = true;
+			try {
+				sessionStorage.setItem(key, "1");
+			} catch { /* The banner stays dismissed on this page. */ }
+		});
+	}
+</script>
 
-        if (!banner) return;
-
-        if (sessionStorage.getItem(key) === '1') {
-          banner.style.display = 'none';
-          return;
-        } else {
-          banner.style.display = 'block'
-        }
-
-        const btn = banner.querySelector('[data-dismiss]');
-
-        if (btn) {
-          btn.addEventListener('click', () => {
-            banner.style.display = 'none';
-            try { sessionStorage.setItem(key, '1'); } catch (e) { /* ignore */ }
-          });
-        }
-      } catch (e) {
-        // no-op
-      }
-    })();
-  </script>
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="flex h-16 items-center justify-between">
-      <a href="/" class="group inline-flex items-center gap-3">
-        <span class="inline-flex h-9 w-9 items-center justify-center rounded-md  ring-1 ring-white/10">
-            <DojoLogo width="30" height="30" />
-        </span>
-        <span class="text-sm font-semibold tracking-wide text-zinc-100">
-          {title}
-        </span>
-      </a>
-      <div class="flex items-center gap-3">
-        <Button
-          as="a"
-          href="https://github.com/Dojo-Open-Source-Project"
-          target="_blank"
-          rel="noreferrer"
-          type="secondary"
-          size="sm"
-        >
-          View on GitHub
-        </Button>
-      </div>
-    </div>
-  </div>
+<header>
+	<nav class="wrap" aria-label="Main">
+		<Brand title={Astro.props.title} />
+		<div class="links">
+			<a href="/install/requirements/">Documentation</a>
+			<a href="/releases/">Releases</a>
+			<a href="/donate/">Donate</a>
+		</div>
+		<a class="github" href="https://github.com/Dojo-Open-Source-Project" target="_blank" rel="noreferrer">
+			<svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+				<path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.5c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.77-.2-3.64-.89-3.64-3.96 0-.88.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.21 2.2.82A7.6 7.6 0 0 1 8 3.84c.68 0 1.36.09 2 .27 1.53-1.03 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.21c0 .21.15.46.55.38A8 8 0 0 0 8 0Z" />
+			</svg>
+			<span>GitHub</span>
+			<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none">
+				<path d="M3 13 13 3M3 3h10v10" />
+			</svg>
+		</a>
+	</nav>
 </header>
+
+<style>
+	.support,
+	.support a,
+	nav,
+	.links,
+	.github {
+		display: flex;
+		align-items: center;
+	}
+
+	.support {
+		position: relative;
+		justify-content: center;
+		gap: 1.5rem;
+		min-height: 2.5rem;
+		font-size: 0.85rem;
+		line-height: 1.3;
+	}
+
+	.support a {
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.support a:first-child {
+		font-weight: 600;
+		gap: 0.5rem;
+		text-decoration: none;
+	}
+
+	.support a:hover {
+		color: #ffa491;
+	}
+
+	button {
+		position: absolute;
+		right: 1rem;
+		padding: 0.65rem;
+		cursor: pointer;
+	}
+
+	header {
+		border-bottom: 1px solid var(--line);
+	}
+
+	nav {
+		min-height: 5.25rem;
+		font-weight: 600;
+		font-size: 0.975rem;
+	}
+
+	.links {
+		margin-inline: auto 0;
+		gap: clamp(1.25rem, 3vw, 3rem);
+	}
+
+	.github {
+		gap: 0.55rem;
+		margin-left: clamp(1.25rem, 3vw, 3rem);
+		padding-left: clamp(1.25rem, 3vw, 3rem);
+		border-left: 1px solid var(--line);
+	}
+
+	nav a:hover {
+		color: var(--red);
+	}
+
+	@media (max-width: 48rem) {
+		nav {
+			flex-wrap: wrap;
+			font-size: 0.9rem;
+			padding-top: 0.75rem;
+		}
+
+		.github {
+			border: none;
+			margin-left: auto;
+			padding-left: 0;
+			gap: 0.35rem;
+		}
+
+		.links {
+			justify-content: space-between;
+			order: 1;
+			width: 100%;
+		}
+
+		.links a {
+			padding-block: 0.8rem;
+		}
+	}
+
+	@media (max-width: 36rem) {
+		.support {
+			flex-wrap: wrap;
+			font-size: 0.8rem;
+			gap: 0.35rem 1rem;
+			padding-block: 0.5rem;
+		}
+
+		.support a:first-child {
+			width: 100%;
+			justify-content: center;
+		}
+
+		button {
+			right: 0.25rem;
+			top: 0;
+		}
+	}
+
+	@media (max-width: 23rem) {
+		.github span {
+			position: absolute;
+			clip-path: inset(50%);
+		}
+
+		.github {
+			padding: 0.5rem 0;
+		}
+	}
+</style>

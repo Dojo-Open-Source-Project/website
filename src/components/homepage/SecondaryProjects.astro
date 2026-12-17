@@ -1,43 +1,36 @@
 ---
-const projects = [
-	{
-		name: "BIP47",
-		repo: "bip47",
-		description:
-			"Share a payment code and receive each payment at a fresh address.",
-	},
-	{
-		name: "Auth47",
-		repo: "auth47",
-		description: "Sign in with your BIP47 identity.",
-	},
-	{
-		name: "Boltzmann",
-		repo: "boltzmann",
-		description:
-			"Analyze the possible links between transaction inputs and outputs.",
-	},
-	{
-		name: "The $1 Fee Estimator",
-		repo: "one-dollar-fee-estimator",
-		description:
-			"Estimate Bitcoin transaction fees using Samourai’s fee model.",
-	},
-];
+import Seal from "../../assets/homepage/dojo-seal.svg";
+import { libraries, repository } from "../../dojo-tools";
+import LibraryMark from "../tools/LibraryMark.astro";
 ---
 <section class="wrap" aria-labelledby="projects">
 	<div>
-		<h2 id="projects">Tools &amp; protocols</h2>
-		<a class="text-link" href="https://github.com/orgs/Dojo-Open-Source-Project/repositories?type=all" target="_blank" rel="noreferrer">All repositories on GitHub</a>
+		<h2 id="projects">Dojo Tools<Seal aria-hidden="true" /></h2>
+		<p>
+			Alongside Samourai Dojo, we build open-source JavaScript and TypeScript
+			libraries for Bitcoin wallets and services.
+		</p>
+		<div class="actions">
+			<a class="action" href="/dojo-tools/">
+				Explore Dojo Tools
+				<svg width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+					<path d="M3 12h18m-8-8 8 8-8 8" />
+				</svg>
+			</a>
+			<a class="text-link" href={repository} target="_blank" rel="noreferrer">View on GitHub</a>
+		</div>
 	</div>
 	<ul>
-		{projects.map(({name, repo, description}) => (
+		{libraries.map(({ name, summary }) => (
 			<li>
-				<a href={`https://github.com/Dojo-Open-Source-Project/${repo}`} target="_blank" rel="noreferrer">
-					<strong>{name}</strong>
-					<span>{description}</span>
+				<a href={`/dojo-tools/#${name}`}>
+					<LibraryMark name={name} />
+					<div>
+						<strong>{name}</strong>
+						<span>{summary}</span>
+					</div>
 					<svg aria-hidden="true" width="21" height="21" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none">
-						<path d="M3 13 13 3M3 3h10v10" />
+						<path d="M1 8h14M9 2l6 6-6 6" />
 					</svg>
 				</a>
 			</li>
@@ -47,14 +40,41 @@ const projects = [
 <style>
 	section {
 		display: grid;
-		grid-template-columns: 2fr 3fr;
+		grid-template-columns: 1fr 1fr;
 		gap: 5%;
-		padding-block: clamp(3.5rem, 6vw, 6.5rem);
+		align-items: center;
+		padding-block: clamp(3rem, 5vw, 5.5rem);
 		border-top: 1px solid var(--line);
 	}
 
 	h2 {
-		margin-bottom: 1.5rem;
+		display: flex;
+		align-items: center;
+		gap: 0.14em;
+		font-size: clamp(3.5rem, 6vw, 6rem);
+		letter-spacing: -0.02em;
+		mask-image: url("../../assets/homepage/ink.svg");
+	}
+
+	h2 svg {
+		width: 0.34em;
+		height: auto;
+		transform: rotate(4deg);
+	}
+
+	p {
+		max-width: 27rem;
+		margin-block: 1.25rem 1.6rem;
+		font-size: clamp(1.05rem, 1.3vw, 1.26rem);
+		line-height: 1.65;
+		text-wrap: pretty;
+	}
+
+	.actions {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 1.25rem 1.75rem;
 	}
 
 	li + li {
@@ -63,47 +83,37 @@ const projects = [
 
 	li a {
 		display: grid;
-		grid-template-columns: 30% 1fr auto;
-		gap: 1em;
+		grid-template-columns: clamp(2.5rem, 4vw, 3.5rem) 1fr auto;
+		gap: clamp(0.75rem, 1.5vw, 1.5rem);
 		align-items: center;
-		padding-block: 1.5rem;
-	}
-
-	li:first-child a {
-		padding-top: 0;
+		padding-block: 1.15rem;
 	}
 
 	strong {
-		font-size: 1.3rem;
-		font-weight: 600;
-		letter-spacing: -0.02em;
-		line-height: 1.2;
+		display: block;
+		font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+		letter-spacing: -0.03em;
+		line-height: 1.25;
+		margin-bottom: 0.2rem;
 	}
 
 	span {
 		color: var(--muted);
 	}
 
-	li a:hover {
+	li a:hover strong,
+	li a:hover svg {
 		color: var(--red);
 	}
 
-	@media (max-width: 64rem) {
+	@media (max-width: 56rem) {
 		section {
 			grid-template-columns: 1fr;
-			gap: 2.5rem;
-		}
-	}
-
-	@media (max-width: 38rem) {
-		li a {
-			grid-template-columns: 1fr auto;
-			gap: 0.5rem 1.5rem;
+			gap: 1.75rem;
 		}
 
-		svg {
-			grid-column: 2;
-			grid-row: 1 / 3;
+		p {
+			max-width: 33rem;
 		}
 	}
 </style>

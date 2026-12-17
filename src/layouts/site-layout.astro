@@ -7,9 +7,16 @@ import Header from "../components/homepage/Header.astro";
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const rssURL = new URL("/releases/rss.xml", Astro.site);
 const siteName = "Dojo Open Source Project";
-const pageTitle = `Samourai Dojo · ${siteName}`;
-const description =
-	"Run your own Bitcoin node with Samourai Dojo, an open-source, self-hosted Bitcoin backend for Samourai Wallet and Ashigaru.";
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = "Samourai Dojo",
+	description = "Run your own Bitcoin node with Samourai Dojo, an open-source, self-hosted Bitcoin backend for Samourai Wallet and Ashigaru.",
+} = Astro.props;
+const pageTitle = `${title} · ${siteName}`;
 ---
 <!doctype html>
 <html lang="en">

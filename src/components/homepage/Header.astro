@@ -45,6 +45,7 @@ interface Props {
 		<Brand title={Astro.props.title} />
 		<div class="links">
 			<a href="/install/requirements/">Documentation</a>
+			<a href="/dojo-tools/" aria-current={Astro.url.pathname === "/dojo-tools/" ? "page" : undefined}>Libraries</a>
 			<a href="/releases/">Releases</a>
 			<a href="/donate/">Donate</a>
 		</div>
@@ -123,11 +124,17 @@ interface Props {
 		border-left: 1px solid var(--line);
 	}
 
-	nav a:hover {
+	nav a:hover,
+	nav a[aria-current] {
 		color: var(--red);
 	}
 
-	@media (max-width: 48rem) {
+	nav a[aria-current] {
+		text-decoration: underline;
+		text-underline-offset: 0.35em;
+	}
+
+	@media (max-width: 58rem) {
 		nav {
 			flex-wrap: wrap;
 			font-size: 0.9rem;
@@ -143,6 +150,7 @@ interface Props {
 
 		.links {
 			justify-content: space-between;
+			gap: 0.5rem;
 			order: 1;
 			width: 100%;
 		}
@@ -172,6 +180,10 @@ interface Props {
 	}
 
 	@media (max-width: 23rem) {
+		.links {
+			font-size: 0.8rem;
+		}
+
 		.github span {
 			position: absolute;
 			clip-path: inset(50%);

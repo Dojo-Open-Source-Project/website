@@ -1,0 +1,378 @@
+---
+import { Image } from "astro:assets";
+import Seal from "../assets/homepage/dojo-seal.svg";
+import woodcarver from "../assets/tools/woodcarver.png";
+import LibraryMark from "../components/tools/LibraryMark.astro";
+import { libraries, repository } from "../dojo-tools";
+import SiteLayout from "../layouts/site-layout.astro";
+
+const managers = { npm: "npm install", pnpm: "pnpm add", yarn: "yarn add" };
+---
+<SiteLayout
+	title="Dojo Tools"
+	description="Open-source JavaScript and TypeScript libraries for Bitcoin wallets and services. Explore rust-bitcoin-wasm, BIP47, Auth47, Boltzmann, and the next-block fee estimator."
+>
+	<section class="hero" aria-labelledby="name">
+		<div class="wrap">
+			<h1 id="name">Dojo Tools<Seal aria-hidden="true" /></h1>
+			<p>
+				Alongside Samourai Dojo, we build open-source libraries for Bitcoin
+				wallets and services in JavaScript and TypeScript.
+			</p>
+			<a href={repository} class="action" target="_blank" rel="noreferrer">
+				View on GitHub
+				<svg aria-hidden="true" width="19" height="19" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none">
+					<path d="M3 13 13 3M3 3h10v10" />
+				</svg>
+			</a>
+		</div>
+		<Image
+			src={woodcarver}
+			alt=""
+			widths={[640, 960, 1280, woodcarver.width]}
+			sizes="(max-width: 760px) 100vw, 63vw"
+			quality={85}
+			priority
+		/>
+	</section>
+	<section class="wrap catalogue" aria-labelledby="libraries">
+		<div class="heading">
+			<h2 id="libraries">Featured libraries</h2>
+			<fieldset hidden>
+				<legend class="sr-only">Package manager</legend>
+				{Object.entries(managers).map(([name, command]) => (
+					<label>
+						<input type="radio" name="manager" value={command} checked={name === "npm"} class="sr-only" />
+						{name}
+					</label>
+				))}
+			</fieldset>
+		</div>
+		{libraries.map(({ name, description }) => (
+			<article id={name} aria-labelledby={`title-${name}`}>
+				<LibraryMark name={name} />
+				<h3 id={`title-${name}`}>{name}</h3>
+				<p>{description}</p>
+				<div class="links">
+					{[
+						["Source", `${repository}/tree/develop/packages/${name}`],
+						["npm", `https://www.npmjs.com/package/@dojo-tools/${name}`],
+					].map(([label, href]) => (
+						<a href={href} target="_blank" rel="noreferrer">
+							{label}<span class="sr-only"> for {name}</span>
+							<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.6" fill="none">
+								<path d="M3 13 13 3M3 3h10v10" />
+							</svg>
+						</a>
+					))}
+				</div>
+				<div class="install ink">
+					<code><span>{managers.npm}</span> <bdi>@dojo-tools/{name}</bdi></code>
+					<button type="button" aria-label={`Copy install command for ${name}`} hidden>
+						<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true">
+							<rect x="8" y="8" width="13" height="13" rx="1" />
+							<path d="M16 5V3H3v13h2" />
+						</svg>
+					</button>
+					<span role="status"></span>
+				</div>
+			</article>
+		))}
+	</section>
+</SiteLayout>
+
+<script>
+	const picker = document.querySelector<HTMLFieldSetElement>(".catalogue fieldset");
+	if (picker) {
+		picker.hidden = false;
+		picker.addEventListener("change", (event) => {
+			if (!(event.target instanceof HTMLInputElement)) return;
+			for (const prefix of document.querySelectorAll(".install code span")) {
+				prefix.textContent = event.target.value;
+			}
+		});
+	}
+
+	for (const box of document.querySelectorAll(".install")) {
+		const button = box.querySelector("button");
+		const code = box.querySelector("code");
+		const status = box.querySelector('[role="status"]');
+		if (!navigator.clipboard || !button || !code || !status) continue;
+		button.hidden = false;
+		let timeout: number;
+		button.addEventListener("click", async () => {
+			try {
+				await navigator.clipboard.writeText(code.textContent);
+				status.textContent = "Copied";
+			} catch {
+				status.textContent = "Select the command to copy it manually";
+			}
+			clearTimeout(timeout);
+			timeout = window.setTimeout(() => { status.textContent = ""; }, 2500);
+		});
+	}
+</script>
+
+<style>
+	.hero {
+		position: relative;
+		isolation: isolate;
+		display: grid;
+		align-items: center;
+		min-height: min(31.5vw, 50.4rem);
+		background: var(--grain), var(--paper);
+		border-bottom: 1px solid var(--line);
+	}
+
+	.hero .wrap {
+		padding-block: clamp(2.5rem, 4vw, 4.5rem);
+	}
+
+	.hero img {
+		position: absolute;
+		z-index: -1;
+		inset: 0 0 0 auto;
+		width: 63%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 63% center;
+		mix-blend-mode: multiply;
+		mask-image: linear-gradient(to right, transparent, black 27%);
+	}
+
+	h1 {
+		display: flex;
+		align-items: center;
+		gap: 0.14em;
+		font-size: min(8.7vw, 8.25rem);
+		letter-spacing: -0.02em;
+		mask-image: url("../assets/homepage/ink.svg");
+	}
+
+	h1 svg {
+		width: 0.34em;
+		height: auto;
+		transform: rotate(4deg);
+	}
+
+	.hero p {
+		max-width: min(36vw, 31rem);
+		margin-block: 1.15em 1.55em;
+		font-size: clamp(1.05rem, 1.4vw, 1.34rem);
+		line-height: 1.55;
+		text-wrap: pretty;
+	}
+
+	.catalogue {
+		padding-block: clamp(3rem, 5vw, 5.5rem);
+	}
+
+	.heading, .links, .links a, .install {
+		display: flex;
+		align-items: center;
+	}
+
+	.heading {
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 1rem;
+		padding-bottom: 1.75rem;
+		border-bottom: 2px solid;
+	}
+
+	h2 {
+		font-size: clamp(2.1rem, 3.5vw, 3.4rem);
+	}
+
+	fieldset:not([hidden]) {
+		display: flex;
+		gap: 1.5rem;
+	}
+
+	label {
+		font-weight: 600;
+		cursor: pointer;
+		padding-block: 0.5rem;
+		border-bottom: 2px solid transparent;
+	}
+
+	label:has(:checked) {
+		border-color: currentColor;
+	}
+
+	label:has(:focus-visible) {
+		outline: 2px solid;
+		outline-offset: 3px;
+	}
+
+	label:hover, label:has(:checked), .links a:hover, article:target h3 {
+		color: var(--red);
+	}
+
+	article {
+		display: grid;
+		grid-template-columns: clamp(3rem, 5.4vw, 5rem) 1fr minmax(28rem, 40%);
+		column-gap: clamp(1.5rem, 3vw, 3rem);
+		row-gap: 0.75rem;
+		padding-block: clamp(2rem, 3vw, 3.5rem);
+		scroll-margin-top: 1.5rem;
+	}
+
+	article + article {
+		border-top: 1px solid var(--line);
+	}
+
+	article > :global(svg) {
+		grid-row: 1 / 4;
+	}
+
+	h3 {
+		font: 700 clamp(1.65rem, 2.45vw, 2.35rem)/1.15 var(--font-plex);
+		letter-spacing: -0.045em;
+		text-transform: none;
+	}
+
+	article p, .links {
+		grid-column: 2;
+	}
+
+	article p {
+		color: var(--muted);
+		max-width: 34em;
+		font-size: clamp(1rem, 1.25vw, 1.15rem);
+		line-height: 1.6;
+		text-wrap: pretty;
+	}
+
+	.links {
+		gap: 1.5rem;
+	}
+
+	.links a {
+		padding-block: 0.25rem;
+		gap: 0.4rem;
+		font-weight: 600;
+	}
+
+	.install {
+		grid-column: 3;
+		grid-row: 1 / 4;
+		align-self: center;
+		justify-content: space-between;
+		position: relative;
+		border-radius: 3px;
+		padding-left: 1.2rem;
+		font-size: clamp(0.875rem, 1.08vw, 1rem);
+	}
+
+	code {
+		padding-block: 1.1rem;
+		overflow-wrap: anywhere;
+		user-select: all;
+	}
+
+	bdi {
+		display: inline-block;
+	}
+
+	code span, button:hover {
+		color: #ff917d;
+	}
+
+	button {
+		padding: 1rem;
+		cursor: pointer;
+	}
+
+	button:focus-visible {
+		outline-offset: -5px;
+	}
+
+	[role="status"] {
+		position: absolute;
+		top: 100%;
+		right: 0;
+		padding-top: 0.35rem;
+		color: var(--ink);
+		font: 600 0.9rem/1.2 var(--font-plex);
+	}
+
+	@media (max-width: 64rem) {
+		.hero img {
+			width: 60%;
+			object-position: 47% center;
+			mask-image: linear-gradient(to right, transparent 4%, black 22%);
+		}
+
+		.hero p {
+			max-width: 40vw;
+		}
+
+		article {
+			grid-template-columns: 4rem 1fr;
+		}
+
+		.install {
+			grid-area: auto / 2;
+			max-width: 32rem;
+		}
+	}
+
+	@media (max-width: 760px) {
+		.hero {
+			display: block;
+		}
+
+		.hero .wrap {
+			padding-bottom: 1rem;
+		}
+
+		.hero img {
+			position: relative;
+			width: 100%;
+			height: auto;
+			mask-image: linear-gradient(transparent, black 10%);
+		}
+
+		h1 {
+			font-size: min(18vw, 7.5rem);
+		}
+
+		.hero p {
+			max-width: 30rem;
+		}
+
+		.heading {
+			padding-bottom: 1rem;
+		}
+	}
+
+	@media (max-width: 38rem) {
+		article {
+			grid-template-columns: 2.7rem 1fr;
+			column-gap: 0.9rem;
+			align-items: center;
+		}
+
+		h3 {
+			font-size: clamp(1.25rem, 5.8vw, 1.7rem);
+		}
+
+		article > :global(svg) {
+			grid-row: 1;
+		}
+
+		article p, .links, .install {
+			grid-column: 1 / -1;
+		}
+
+		.install {
+			padding-left: 0.85rem;
+			font-size: 0.82rem;
+		}
+
+		button {
+			padding: 0.85rem;
+		}
+	}
+</style>

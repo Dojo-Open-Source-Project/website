@@ -42,6 +42,20 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: "Dojo Open Source Project",
+			customCss: ["./src/styles/docs.css"],
+			components: {
+				Head: "./src/components/docs/Head.astro",
+			},
+			expressiveCode: {
+				themes: ["github-dark"],
+				defaultProps: { frame: "none", wrap: true },
+				styleOverrides: {
+					borderRadius: "3px",
+					borderColor: "#45453f",
+					codeBackground: "#1c1c19",
+					frames: { frameBoxShadowCssValue: "none" },
+				},
+			},
 			logo: {
 				src: "./src/assets/dojo.svg",
 			},
@@ -146,7 +160,7 @@ export default defineConfig({
 				},
 			],
 			plugins: [
-				ion(),
+				ion({ icons: {}, useCustomECTheme: false }),
 				starlightBlog({
 					title: "Releases",
 					postCount: 5,

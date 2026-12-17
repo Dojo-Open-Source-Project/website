@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import nodl from "../../assets/homepage/nodl.svg";
 import roninDojo from "../../assets/homepage/ronindojo.svg";
 import start9 from "../../assets/homepage/start9.svg";
+import umbrel from "../../assets/homepage/umbrel.svg";
 
 const platforms = [
 	{
@@ -16,6 +17,12 @@ const platforms = [
 		logo: start9,
 		description: "Install Dojo from the StartOS Community Registry.",
 		href: "https://marketplace.start9.com/?api=community-registry.start9.com&name=Community%20Registry&registry=https:%2F%2Fcommunity-registry.start9.com%2F&id=dojo",
+	},
+	{
+		name: "Umbrel",
+		logo: umbrel,
+		description: "Install Dojo on umbrelOS from the Umbrel App Store.",
+		href: "https://apps.umbrel.com/app/dojo",
 	},
 	{
 		name: "Nodl",
@@ -33,7 +40,7 @@ const platforms = [
 			{platforms.map(({ name, logo, description, href }) => (
 				<li>
 					<a href={href} target="_blank" rel="noreferrer">
-						<Image src={logo} alt={name} height={72} class:list={{ nodl: logo === nodl }} />
+						<Image src={logo} alt={name} height={72} class:list={{ nodl: logo === nodl, umbrel: logo === umbrel }} />
 						<span>{description}</span>
 						<svg aria-hidden="true" width="21" height="21" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none">
 							<path d="M3 13 13 3M3 3h10v10" />
@@ -98,6 +105,10 @@ const platforms = [
 		width: 70%;
 	}
 
+	.umbrel {
+		width: 55%;
+	}
+
 	span {
 		text-wrap: balance;
 		line-height: 1.6;
@@ -146,6 +157,10 @@ const platforms = [
 
 		.nodl {
 			width: 7rem;
+		}
+
+		.umbrel {
+			width: 5.5rem;
 		}
 
 		span {
